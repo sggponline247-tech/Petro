@@ -561,6 +561,17 @@
         display: none;
       }
     }
+    .closing-quote-surface {
+      background: linear-gradient(135deg, #0284C7 0%, #0066B3 52%, #072D5C 100%);
+    }
+    @media (min-width: 768px) {
+      .closing-quote-stage {
+        background: linear-gradient(135deg, #0284C7 0%, #0066B3 52%, #072D5C 100%);
+      }
+      .closing-quote-surface {
+        background: transparent;
+      }
+    }
   </style>
 </head>
 
@@ -1665,7 +1676,7 @@
     </section>
 
     <!-- SECTION 06: TỐC ĐỘ CÁN ĐÍCH ẤN TƯỢNG -->
-    <section id="can-dich" aria-labelledby="heading-can-dich" class="pt-16 sm:pt-24 pb-0 scroll-mt-16">
+    <section id="can-dich" aria-labelledby="heading-can-dich" class="py-16 sm:py-24 scroll-mt-16">
       <div class="max-w-3xl mx-auto px-5 sm:px-8">
         <div class="reveal-block">
           <h2 id="heading-can-dich" class="balance-title font-sans font-extrabold uppercase section-stit text-[#0066B3] text-2xl sm:text-3xl lg:text-[2.1rem]">
@@ -1765,77 +1776,44 @@
         </div>
       </div>
 
-      <!-- Full-Bleed Closing Milestone Stage with Top Paper-to-Ocean Gradient -->
-      <div class="w-full mt-12 sm:mt-16 reveal-block">
-        <div class="relative w-full overflow-hidden pt-28 sm:pt-36 md:pt-44">
-          <!-- Ocean & Offshore Rig Full-Bleed Photographic Backdrop -->
-          <img
-            src="/assets/aistudio/Ho_t___ng_d_u_kh__tr_n_th_m_l_c___a_Vi_t_Nam_c438d4b2.jpg"
-            alt="Hoạt động dầu khí trên thềm lục địa Việt Nam"
-            referrerpolicy="no-referrer"
-            loading="lazy"
-            class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
-          />
-          <!-- Smooth Top Fade Gradient Merging Paper Background into Sky & Ocean -->
-          <div
-            class="absolute inset-x-0 top-0 h-36 sm:h-48 pointer-events-none z-[1]"
-            style="background: linear-gradient(to bottom, #FAF9F6 0%, rgba(250, 249, 246, 0.82) 34%, rgba(250, 249, 246, 0.28) 70%, rgba(250, 249, 246, 0) 100%);"
-            aria-hidden="true"
-          ></div>
-          <!-- Measured Marine Scrim for Depth & Foreground Legibility -->
-          <div
-            class="absolute inset-0 pointer-events-none"
-            style="background: linear-gradient(115deg, rgba(7, 21, 38, 0.14) 0%, rgba(10, 31, 56, 0.34) 52%, rgba(7, 21, 38, 0.58) 100%), linear-gradient(to top, rgba(7, 21, 38, 0.54) 0%, rgba(7, 21, 38, 0.08) 42%, transparent 100%);"
-            aria-hidden="true"
-          ></div>
+      <!-- Closing Milestone Stage: Engineers Anchored Flush to Ocean Blue Quote Box (No Ocean Backdrop) -->
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 mt-14 sm:mt-20 md:mt-24 reveal-block">
+        <div class="closing-quote-stage relative flex flex-col md:flex-row items-center md:items-end md:rounded-2xl md:border md:border-sky-300/30 md:shadow-[0_24px_48px_-16px_rgba(7,21,38,0.32)]">
+          <!-- Left / Top: Background-Removed Engineers Cutout Flush to Box Edge -->
+          <div class="relative z-10 w-[80%] sm:w-[66%] max-w-[360px] md:max-w-none md:w-[46%] lg:w-[44%] flex justify-center md:justify-end self-center md:self-end shrink-0 -mb-[2px] md:mb-0 md:pl-5 lg:pl-7 md:-mt-12 lg:-mt-16">
+            <img
+              src="/assets/aistudio/PVN_2_4a401f71.png"
+              alt="Đội ngũ kỹ sư và người lao động Dầu khí PETROVIETNAM"
+              referrerpolicy="no-referrer"
+              loading="lazy"
+              class="w-full h-auto object-contain block drop-shadow-[0_6px_14px_rgba(7,21,38,0.22)]"
+            />
+          </div>
 
-          <!-- Foreground Cutout Engineers + Elevated Ocean Blue Quote Panel -->
-          <div class="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-center md:items-end justify-center gap-4 md:gap-2 lg:gap-4">
-            <!-- Left: Background-Removed Engineers Cutout PNG -->
-            <div class="w-[84%] sm:w-[68%] md:w-[46%] lg:w-[44%] flex justify-center md:justify-end self-center md:self-end shrink-0">
-              <img
-                src="/assets/aistudio/PVN_2_4a401f71.png"
-                alt="Đội ngũ kỹ sư và người lao động Dầu khí PETROVIETNAM"
-                referrerpolicy="no-referrer"
-                loading="lazy"
-                class="w-full max-w-[430px] h-auto object-contain block drop-shadow-[0_18px_32px_rgba(7,21,38,0.52)]"
-              />
-            </div>
-
-            <!-- Right: Elevated Ocean Blue Quote Card with Circular Quotation Mark -->
-            <div class="relative w-full md:w-[54%] lg:w-[52%] pb-8 md:pb-12 lg:pb-14 md:-ml-4">
-              <!-- Circular Navy Quote Mark Badge -->
-              <div
-                class="hidden sm:flex items-center justify-center w-14 h-14 lg:w-16 lg:h-16 rounded-full bg-[#0A254E] border-2 border-white/30 text-white shadow-[0_10px_24px_rgba(7,21,38,0.45)] absolute -left-7 lg:-left-8 top-8 lg:top-10 z-20 select-none"
-                aria-hidden="true"
-              >
-                <svg class="w-6 h-6 lg:w-7 lg:h-7 fill-current" viewBox="0 0 24 24">
+          <!-- Right / Bottom: Ocean Blue Editorial Quote Surface -->
+          <div class="closing-quote-surface relative z-0 w-full md:w-[54%] lg:w-[56%] md:self-center rounded-2xl md:rounded-none border border-sky-300/30 md:border-0 px-7 sm:px-10 md:pl-6 md:pr-10 lg:pl-8 lg:pr-12 py-8 sm:py-10 lg:py-11 text-white shadow-[0_24px_48px_-16px_rgba(7,21,38,0.32)] md:shadow-none">
+            <div class="flex items-center gap-3.5 mb-4" aria-hidden="true">
+              <div class="flex items-center justify-center w-11 h-11 lg:w-12 lg:h-12 rounded-full bg-[#0A254E] border border-white/25 text-white shadow-[0_8px_18px_rgba(7,21,38,0.32)] shrink-0 select-none">
+                <svg class="w-5 h-5 lg:w-6 lg:h-6 fill-current" viewBox="0 0 24 24">
                   <path d="M9.5 7.5C7.2 8.7 6 10.6 6 13.1c0 .2 0 .4.1.6.5-.3 1.1-.5 1.8-.5 1.8 0 3.1 1.3 3.1 3.1 0 1.9-1.5 3.4-3.4 3.4-2.4 0-4.1-2-4.1-4.8 0-3.8 2.2-6.8 5.5-8.4l.5 1zm10.5 0c-2.3 1.2-3.5 3.1-3.5 5.6 0 .2 0 .4.1.6.5-.3 1.1-.5 1.8-.5 1.8 0 3.1 1.3 3.1 3.1 0 1.9-1.5 3.4-3.4 3.4-2.4 0-4.1-2-4.1-4.8 0-3.8 2.2-6.8 5.5-8.4l.5 1z" />
                 </svg>
               </div>
-
-              <!-- Ocean Blue Editorial Quote Surface -->
-              <div
-                class="relative rounded-2xl border border-white/20 px-7 sm:px-11 lg:px-12 py-8 sm:py-10 lg:py-11 text-white backdrop-blur-md shadow-[0_24px_48px_-16px_rgba(7,21,38,0.52)]"
-                style="background: linear-gradient(135deg, rgba(2, 132, 199, 0.88) 0%, rgba(0, 102, 179, 0.92) 52%, rgba(7, 45, 92, 0.94) 100%);"
-              >
-                <div class="w-12 h-[2px] bg-[#F5D28B] mb-4" aria-hidden="true"></div>
-                <p class="font-display italic font-bold text-white leading-[1.32] tracking-[0.005em]">
-                  <span class="block text-2xl sm:text-3xl lg:text-[2.15rem] text-[#FDE68A] tabular-nums">
-                    15<sup class="text-[0.62em] font-semibold align-super">h</sup>30 ngày 18-11-2026:
-                  </span>
-                  <span class="block text-2xl sm:text-3xl lg:text-[2.1rem] text-white mt-1.5 tabular-nums">
-                    Hoàn thành 100%
-                  </span>
-                  <span class="block text-lg sm:text-xl lg:text-[1.4rem] font-semibold text-white/95 mt-2 leading-[1.45]">
-                    kế hoạch sản lượng khai thác dầu trong nước Chính phủ giao từ đầu năm,
-                  </span>
-                  <span class="block text-xl sm:text-2xl lg:text-[1.85rem] text-[#FDE68A] mt-2 tabular-nums">
-                    đạt 7,87 triệu tấn.
-                  </span>
-                </p>
-              </div>
+              <div class="w-14 h-[2px] bg-[#F5D28B]"></div>
             </div>
+            <p class="font-display italic font-bold text-white leading-[1.32] tracking-[0.005em]">
+              <span class="block text-2xl sm:text-3xl lg:text-[2.15rem] text-[#FDE68A] tabular-nums">
+                15<sup class="text-[0.62em] font-semibold align-super">h</sup>30 ngày 18-11-2026:
+              </span>
+              <span class="block text-2xl sm:text-3xl lg:text-[2.1rem] text-white mt-1.5 tabular-nums">
+                Hoàn thành 100%
+              </span>
+              <span class="block text-lg sm:text-xl lg:text-[1.4rem] font-semibold text-white/95 mt-2 leading-[1.45]">
+                kế hoạch sản lượng khai thác dầu trong nước Chính phủ giao từ đầu năm,
+              </span>
+              <span class="block text-xl sm:text-2xl lg:text-[1.85rem] text-[#FDE68A] mt-2 tabular-nums">
+                đạt 7,87 triệu tấn.
+              </span>
+            </p>
           </div>
         </div>
       </div>
