@@ -158,6 +158,38 @@
       transform: scale(1.025);
     }
 
+    /* Full-width 2-photo diptych hover-expand & zoom */
+    .diptych-expand .diptych-item {
+      flex: 1 1 0%;
+      min-width: 0;
+      transition: flex-grow 560ms var(--ease-out-expo), opacity 320ms ease;
+    }
+
+    .diptych-expand .diptych-item .photo-frame {
+      transition: box-shadow 420ms var(--ease-out-expo), transform 420ms var(--ease-out-expo);
+    }
+
+    .diptych-expand .diptych-item .photo-frame img {
+      transition: transform 620ms var(--ease-out-expo);
+    }
+
+    .diptych-expand .diptych-item:hover .photo-frame {
+      box-shadow: 0 24px 52px -18px rgba(10, 31, 56, 0.34);
+    }
+
+    .diptych-expand .diptych-item:hover .photo-frame img {
+      transform: scale(1.08);
+    }
+
+    @media (min-width: 1024px) {
+      .diptych-expand:hover .diptych-item {
+        flex-grow: 0.72;
+      }
+      .diptych-expand .diptych-item:hover {
+        flex-grow: 1.56;
+      }
+    }
+
     /* Horizontal running photo marquee strip (compositor-only) */
     @keyframes photoMarqueeScroll {
       0% {
@@ -238,19 +270,58 @@
       font-weight: 600;
     }
 
-    /* Interactive row and card states */
+    /* Interactive row and card states (Light Ocean-Blue Theme) */
     .interactive-card {
-      transition: border-color 180ms var(--ease-out-expo), background-color 180ms var(--ease-out-expo), transform 180ms var(--ease-out-expo);
+      transition: border-color 220ms var(--ease-out-expo), background-color 220ms var(--ease-out-expo), box-shadow 260ms var(--ease-out-expo), transform 260ms var(--ease-out-expo);
     }
 
     .interactive-card:hover {
-      transform: translateY(-2px);
+      transform: translateY(-4px) scale(1.015);
+      border-color: #38BDF8;
+      box-shadow: 0 18px 34px -16px rgba(0, 102, 179, 0.24);
     }
 
     .interactive-card.is-selected {
-      border-color: #0F3D6E;
-      background-color: #FFFFFF;
-      box-shadow: 0 12px 28px -12px rgba(10, 31, 56, 0.14);
+      border-color: #0066B3;
+      background: linear-gradient(145deg, #FFFFFF 0%, #EBF5FF 100%);
+      box-shadow: 0 18px 36px -14px rgba(0, 102, 179, 0.28);
+    }
+
+    /* Lively staggered entrance & tab-switch pop for small data boxes */
+    .reveal-ready .stagger-box {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0) scale(0.95);
+    }
+
+    .reveal-ready .is-visible .stagger-box {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      transition:
+        opacity 520ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--stagger-i, 0) * 85ms),
+        transform 620ms cubic-bezier(0.22, 1.24, 0.36, 1) calc(var(--stagger-i, 0) * 85ms),
+        border-color 220ms ease,
+        box-shadow 260ms ease,
+        background-color 220ms ease;
+    }
+
+    @keyframes boxPopIn {
+      0% {
+        opacity: 0.55;
+        transform: translate3d(0, 14px, 0) scale(0.96);
+      }
+      65% {
+        opacity: 1;
+        transform: translate3d(0, -3px, 0) scale(1.015);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    .box-pop-active {
+      animation: boxPopIn 460ms cubic-bezier(0.22, 1.2, 0.36, 1) both;
+      animation-delay: calc(var(--stagger-i, 0) * 55ms);
     }
 
     .data-row {
@@ -412,6 +483,42 @@
     .arrow-sparkle-3 { animation-delay: 1.05s; }
     .arrow-sparkle-peak { animation-delay: 1.25s; }
 
+    /* Energy supply cycle circular rotation animation (compositor-only) */
+    @keyframes energyOrbitSpin {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes energyDropFloat {
+      0%, 100% {
+        transform: translate3d(0, 0, 0);
+      }
+      50% {
+        transform: translate3d(0, 4px, 0);
+      }
+    }
+
+    .energy-orbit-ring {
+      transform-origin: 168px 152px;
+      animation: energyOrbitSpin 20s linear infinite;
+      will-change: transform;
+    }
+
+    .energy-orbit-inner {
+      transform-origin: 168px 152px;
+      animation: energyOrbitSpin 32s linear infinite reverse;
+      will-change: transform;
+    }
+
+    .energy-drop-bob {
+      animation: energyDropFloat 2.4s ease-in-out infinite;
+      will-change: transform;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
@@ -434,7 +541,12 @@
       .arrow-top-1,
       .arrow-top-2,
       .arrow-top-3,
-      .arrow-sparkle {
+      .arrow-sparkle,
+      .energy-orbit-ring,
+      .energy-orbit-inner,
+      .energy-drop-bob,
+      .reveal-ready .stagger-box,
+      .box-pop-active {
         opacity: 1 !important;
         transform: none !important;
         transition: none !important;
@@ -474,10 +586,10 @@
           class="absolute inset-0 pointer-events-none"
           style="background: linear-gradient(to bottom, rgba(7, 21, 38, 0.80) 0%, rgba(7, 21, 38, 0.44) 38%, rgba(7, 21, 38, 0.06) 68%, rgba(7, 21, 38, 0) 100%);"
         ></div>
-        <!-- Soft Bottom Light-Blue Atmospheric Transition into Sapo -->
+        <!-- Seamless Deep Ocean Transition from Cover Sea into Sapo -->
         <div
-          class="absolute inset-x-0 bottom-0 h-20 sm:h-24 pointer-events-none"
-          style="background: linear-gradient(to bottom, rgba(226, 241, 254, 0) 0%, rgba(226, 241, 254, 0.55) 62%, #E2F1FE 100%);"
+          class="absolute inset-x-0 bottom-0 h-28 sm:h-36 pointer-events-none"
+          style="background: linear-gradient(to bottom, rgba(6, 59, 116, 0) 0%, rgba(6, 59, 116, 0.56) 58%, #063B74 100%);"
           aria-hidden="true"
         ></div>
 
@@ -510,21 +622,20 @@
         </div>
       </div>
 
-      <!-- Sapo Lead Paragraph with Smooth Light-Blue to White Transition -->
+      <!-- Sapo & Lead Photograph on Continuous Ocean-Blue Gradient from Cover -->
       <div
-        class="border-b border-hairline"
-        style="background: linear-gradient(to bottom, #E2F1FE 0%, #F1F8FF 34%, #FFFFFF 76%, #FAF9F6 100%);"
+        style="background: linear-gradient(to bottom, #063B74 0%, #09529B 42%, #0F6AB9 76%, #1D82D2 100%);"
       >
         <div class="max-w-3xl mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-12 sm:pb-16 reveal-block">
-          <p class="text-lg sm:text-xl lg:text-[1.35rem] leading-[1.82] font-medium text-petroNavy">
+          <p class="text-lg sm:text-xl lg:text-[1.35rem] leading-[1.82] font-medium text-white/95">
             Năm 2026, Tập đoàn Công nghiệp – Năng lượng Quốc gia Việt Nam (PETROVIETNAM) ghi dấu ấn với hàng loạt chỉ tiêu sản xuất kinh doanh về đích sớm, tăng trưởng mạnh so với năm 2025. Kết quả gia tăng về trữ lượng, khai thác dầu khí, sản xuất điện, xăng dầu và phân bón tiếp tục khẳng định vai trò trụ cột trong bảo đảm an ninh năng lượng quốc gia và đóng góp vào tăng trưởng kinh tế chung.
           </p>
         </div>
 
         <!-- Lead Photograph: Giàn Đại Hùng 01 with Verbatim Caption -->
-        <div class="max-w-3xl mx-auto px-5 sm:px-8 pb-14 sm:pb-20 reveal-block">
+        <div class="max-w-3xl mx-auto px-5 sm:px-8 pb-16 sm:pb-24 reveal-block">
           <figure>
-            <div class="photo-frame aspect-[16/10] w-full cursor-zoom-in" data-lightbox="0">
+            <div class="photo-frame aspect-[16/10] w-full cursor-zoom-in shadow-[0_24px_56px_-18px_rgba(4,24,52,0.52)] ring-1 ring-white/20" data-lightbox="0">
               <img
                 src="/assets/aistudio/Gi_n___i_H_ng_01_08329d06.jpg"
                 alt="Giàn khai thác dầu khí Đại Hùng 01 ngoài khơi của PETROVIETNAM"
@@ -533,7 +644,7 @@
                 class="w-full h-full object-cover"
               />
             </div>
-            <figcaption class="mt-3 text-xs sm:text-sm italic text-muted leading-relaxed">
+            <figcaption class="mt-3.5 text-xs sm:text-sm italic text-sky-100/95 leading-relaxed">
               Giàn khai thác dầu khí Đại Hùng 01 ngoài khơi của PETROVIETNAM duy trì nhịp độ vận hành an toàn, liên tục, tạo nền tảng vững chắc cho mục tiêu gia tăng trữ lượng và sản lượng khai thác năm 2026.
             </figcaption>
           </figure>
@@ -636,8 +747,8 @@
             </svg>
           </div>
 
-          <h2 id="heading-cot-moc" class="balance-title font-sans font-extrabold uppercase section-stit text-[#0066B3] text-2xl sm:text-3xl lg:text-[2.1rem]">
-            Thiết lập những cột mốc tăng trưởng mới
+          <h2 id="heading-cot-moc" class="font-sans font-extrabold uppercase section-stit text-[#0066B3] text-2xl sm:text-3xl lg:text-[2.1rem]">
+            Thiết lập những cột mốc<br />tăng trưởng mới
           </h2>
           <div class="w-full h-px bg-hairline mt-6 mb-9" aria-hidden="true"></div>
         </div>
@@ -657,16 +768,16 @@
 
       <!-- Interactive Financial Vertical Column Chart -->
       <div class="max-w-5xl mx-auto px-5 sm:px-8 mt-12 sm:mt-16 reveal-block bar-animate">
-        <div class="bg-white border border-hairline p-5 sm:p-8 lg:p-10">
+        <div class="bg-[#ECF6FF] border border-[#C5E0FA] rounded-2xl p-5 sm:p-8 lg:p-10 shadow-[0_14px_34px_-22px_rgba(0,102,179,0.22)]">
           <!-- Interactive Mode Switcher using exact table column titles -->
-          <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-hairline">
-            <div role="tablist" aria-label="Chế độ xem biểu đồ cột chỉ tiêu tài chính" class="inline-flex flex-wrap items-center gap-1 p-1 bg-limestone">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#C5E0FA]">
+            <div role="tablist" aria-label="Chế độ xem biểu đồ cột chỉ tiêu tài chính" class="inline-flex flex-wrap items-center gap-1 p-1 bg-[#D9ECFE] rounded-xl">
               <button
                 type="button"
                 role="tab"
                 aria-selected="true"
                 data-fin-mode="value"
-                class="fin-tab min-h-[40px] px-4 py-2 text-xs sm:text-sm font-semibold bg-petroNavy text-white transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroBlue"
+                class="fin-tab min-h-[40px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-petroNavy text-white transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroBlue"
               >
                 Ước cả năm 2026
               </button>
@@ -675,7 +786,7 @@
                 role="tab"
                 aria-selected="false"
                 data-fin-mode="plan"
-                class="fin-tab min-h-[40px] px-4 py-2 text-xs sm:text-sm font-medium text-muted hover:text-petroNavy transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroBlue"
+                class="fin-tab min-h-[40px] px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-petroNavy/75 hover:text-petroNavy transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroBlue"
               >
                 So với KH năm
               </button>
@@ -684,7 +795,7 @@
                 role="tab"
                 aria-selected="false"
                 data-fin-mode="yoy"
-                class="fin-tab min-h-[40px] px-4 py-2 text-xs sm:text-sm font-medium text-muted hover:text-petroNavy transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroBlue"
+                class="fin-tab min-h-[40px] px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-petroNavy/75 hover:text-petroNavy transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroBlue"
               >
                 So với 2025
               </button>
@@ -695,7 +806,7 @@
           <div class="mt-8">
             <div class="flex items-stretch gap-3 sm:gap-5">
               <!-- Y-Axis Scale -->
-              <div id="fin-y-axis" class="hidden sm:flex flex-col justify-between text-right font-mono text-[11px] text-muted tabular-nums pt-10 pb-[1px] w-24 shrink-0 select-none" aria-hidden="true">
+              <div id="fin-y-axis" class="hidden sm:flex flex-col justify-between text-right font-mono font-semibold text-[11px] text-petroNavy/65 tabular-nums pt-10 pb-[1px] w-24 shrink-0 select-none" aria-hidden="true">
                 <span data-y-tick="3">1,8 triệu tỷ</span>
                 <span data-y-tick="2">1,2 triệu tỷ</span>
                 <span data-y-tick="1">0,6 triệu tỷ</span>
@@ -706,9 +817,9 @@
               <div class="relative flex-1 pt-10">
                 <!-- Background Horizontal Gridlines -->
                 <div class="absolute inset-x-0 top-10 bottom-0 flex flex-col justify-between pointer-events-none" aria-hidden="true">
-                  <div class="w-full border-t border-dashed border-hairline"></div>
-                  <div class="w-full border-t border-dashed border-hairline"></div>
-                  <div class="w-full border-t border-dashed border-hairline"></div>
+                  <div class="w-full border-t border-dashed border-[#BBD9F8]"></div>
+                  <div class="w-full border-t border-dashed border-[#BBD9F8]"></div>
+                  <div class="w-full border-t border-dashed border-[#BBD9F8]"></div>
                   <div class="w-full border-t border-petroNavy/30"></div>
                 </div>
 
@@ -720,11 +831,11 @@
                     data-fin-index="0"
                     class="fin-col-btn group h-full flex flex-col justify-end items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-petroBlue"
                   >
-                    <span class="fin-col-value font-mono font-semibold text-[11px] sm:text-xs md:text-sm text-petroNavy tabular-nums text-center mb-2 leading-tight">
+                    <span class="fin-col-value font-mono font-extrabold text-xs sm:text-sm md:text-[0.95rem] text-petroNavy tabular-nums text-center mb-2 leading-tight">
                       1,61 triệu tỷ đồng
                     </span>
                     <div class="fin-col-bar-wrap col-bar-wrap w-full max-w-[84px]" style="height: 89.4%;">
-                      <div class="col-bar-fill w-full h-full bg-petroRed group-hover:brightness-110 transition-all"></div>
+                      <div class="col-bar-fill w-full h-full bg-petroRed rounded-t-lg group-hover:brightness-110 transition-all"></div>
                     </div>
                   </button>
 
@@ -734,11 +845,11 @@
                     data-fin-index="1"
                     class="fin-col-btn group h-full flex flex-col justify-end items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-petroBlue"
                   >
-                    <span class="fin-col-value font-mono font-semibold text-[11px] sm:text-xs md:text-sm text-petroNavy tabular-nums text-center mb-2 leading-tight">
+                    <span class="fin-col-value font-mono font-extrabold text-xs sm:text-sm md:text-[0.95rem] text-petroNavy tabular-nums text-center mb-2 leading-tight">
                       180.000 tỷ đồng
                     </span>
                     <div class="fin-col-bar-wrap col-bar-wrap w-full max-w-[84px]" style="height: 10.0%;">
-                      <div class="col-bar-fill w-full h-full bg-petroBlue group-hover:brightness-110 transition-all"></div>
+                      <div class="col-bar-fill w-full h-full bg-[#0066B3] rounded-t-lg group-hover:brightness-110 transition-all"></div>
                     </div>
                   </button>
 
@@ -748,11 +859,11 @@
                     data-fin-index="2"
                     class="fin-col-btn group h-full flex flex-col justify-end items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-petroBlue"
                   >
-                    <span class="fin-col-value font-mono font-semibold text-[11px] sm:text-xs md:text-sm text-petroNavy tabular-nums text-center mb-2 leading-tight">
+                    <span class="fin-col-value font-mono font-extrabold text-xs sm:text-sm md:text-[0.95rem] text-petroNavy tabular-nums text-center mb-2 leading-tight">
                       1,006 triệu tỷ đồng
                     </span>
                     <div class="fin-col-bar-wrap col-bar-wrap w-full max-w-[84px]" style="height: 55.9%;">
-                      <div class="col-bar-fill w-full h-full bg-petroGold group-hover:brightness-110 transition-all"></div>
+                      <div class="col-bar-fill w-full h-full bg-petroGold rounded-t-lg group-hover:brightness-110 transition-all"></div>
                     </div>
                   </button>
 
@@ -762,11 +873,11 @@
                     data-fin-index="3"
                     class="fin-col-btn group h-full flex flex-col justify-end items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-petroBlue"
                   >
-                    <span class="fin-col-value font-mono font-semibold text-[11px] sm:text-xs md:text-sm text-petroNavy tabular-nums text-center mb-2 leading-tight">
+                    <span class="fin-col-value font-mono font-extrabold text-xs sm:text-sm md:text-[0.95rem] text-petroNavy tabular-nums text-center mb-2 leading-tight">
                       397.900 tỷ đồng
                     </span>
                     <div class="fin-col-bar-wrap col-bar-wrap w-full max-w-[84px]" style="height: 22.1%;">
-                      <div class="col-bar-fill w-full h-full bg-petroNavy group-hover:brightness-110 transition-all"></div>
+                      <div class="col-bar-fill w-full h-full bg-petroNavy rounded-t-lg group-hover:brightness-110 transition-all"></div>
                     </div>
                   </button>
                 </div>
@@ -774,31 +885,31 @@
             </div>
 
             <!-- X-Axis Category Labels aligned under the 4 columns -->
-            <div class="flex items-start gap-3 sm:gap-5 mt-3">
+            <div class="flex items-start gap-3 sm:gap-5 mt-4">
               <div class="hidden sm:block w-24 shrink-0" aria-hidden="true"></div>
               <div class="flex-1 grid grid-cols-4 gap-3 sm:gap-6 lg:gap-8 px-1 sm:px-4 text-center">
                 <button type="button" data-fin-index="0" class="fin-label-btn text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroBlue">
-                  <div class="text-xs sm:text-sm font-semibold text-petroNavy leading-snug">Tổng doanh thu toàn Tập đoàn</div>
-                  <div class="mt-1.5 text-[11px] font-mono tabular-nums text-muted">
-                    <span class="text-petroBlue">Vượt 47%</span> · <span class="text-petroRed">Tăng 46%</span>
+                  <div class="text-xs sm:text-sm font-bold text-petroNavy leading-snug">Tổng doanh thu toàn Tập đoàn</div>
+                  <div class="mt-1.5 text-[11px] sm:text-xs font-mono font-bold tabular-nums text-muted">
+                    <span class="text-[#0066B3]">Vượt 47%</span> · <span class="text-petroRed">Tăng 46%</span>
                   </div>
                 </button>
                 <button type="button" data-fin-index="1" class="fin-label-btn text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroBlue">
-                  <div class="text-xs sm:text-sm font-semibold text-petroNavy leading-snug">Nộp ngân sách nhà nước</div>
-                  <div class="mt-1.5 text-[11px] font-mono tabular-nums text-muted">
-                    <span class="text-petroBlue">Vượt 35%</span> · <span class="text-petroRed">Tăng 8%</span>
+                  <div class="text-xs sm:text-sm font-bold text-petroNavy leading-snug">Nộp ngân sách nhà nước</div>
+                  <div class="mt-1.5 text-[11px] sm:text-xs font-mono font-bold tabular-nums text-muted">
+                    <span class="text-[#0066B3]">Vượt 35%</span> · <span class="text-petroRed">Tăng 8%</span>
                   </div>
                 </button>
                 <button type="button" data-fin-index="2" class="fin-label-btn text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroBlue">
-                  <div class="text-xs sm:text-sm font-semibold text-petroNavy leading-snug">Doanh thu hợp nhất</div>
-                  <div class="mt-1.5 text-[11px] font-mono tabular-nums text-muted">
-                    <span class="text-petroBlue">Vượt 38%</span> · <span class="text-petroRed">Tăng 51%</span>
+                  <div class="text-xs sm:text-sm font-bold text-petroNavy leading-snug">Doanh thu hợp nhất</div>
+                  <div class="mt-1.5 text-[11px] sm:text-xs font-mono font-bold tabular-nums text-muted">
+                    <span class="text-[#0066B3]">Vượt 38%</span> · <span class="text-petroRed">Tăng 51%</span>
                   </div>
                 </button>
                 <button type="button" data-fin-index="3" class="fin-label-btn text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroBlue">
-                  <div class="text-xs sm:text-sm font-semibold text-petroNavy leading-snug">Doanh thu Công ty mẹ</div>
-                  <div class="mt-1.5 text-[11px] font-mono tabular-nums text-muted">
-                    <span class="text-petroBlue">Vượt 59%</span> · <span class="text-petroRed">Tăng 61%</span>
+                  <div class="text-xs sm:text-sm font-bold text-petroNavy leading-snug">Doanh thu Công ty mẹ</div>
+                  <div class="mt-1.5 text-[11px] sm:text-xs font-mono font-bold tabular-nums text-muted">
+                    <span class="text-[#0066B3]">Vượt 59%</span> · <span class="text-petroRed">Tăng 61%</span>
                   </div>
                 </button>
               </div>
@@ -807,11 +918,11 @@
         </div>
       </div>
 
-      <!-- Editorial Diptych Spread (2 Photos with Verbatim Captions) -->
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 mt-14 sm:mt-20 reveal-block">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-stretch">
-          <figure class="flex flex-col">
-            <div class="photo-frame aspect-[16/10] w-full cursor-zoom-in" data-lightbox="1">
+      <!-- Full-Width Interactive Hover-Expand Diptych Spread (2 Photos with Verbatim Captions) -->
+      <div class="w-full px-3 sm:px-5 mt-14 sm:mt-20 reveal-block">
+        <div class="diptych-expand flex flex-col lg:flex-row gap-5 sm:gap-6 items-stretch">
+          <figure class="diptych-item flex flex-col">
+            <div class="photo-frame w-full h-[280px] sm:h-[380px] lg:h-[460px] xl:h-[520px] cursor-zoom-in" data-lightbox="1">
               <img
                 src="/assets/aistudio/1796725061446-8124463469146263196-8124463469146263196-9e8bc061133f9c8b679a264cad367f7520261209183227_1a8ffc4f.jpg"
                 alt="Lãnh đạo PETROVIETNAM chủ trì họp giao ban chỉ đạo đôn đốc tiến độ sản xuất kinh doanh và các dự án trọng điểm"
@@ -820,13 +931,13 @@
                 class="w-full h-full object-cover"
               />
             </div>
-            <figcaption class="mt-3 text-xs sm:text-sm italic text-muted leading-relaxed">
+            <figcaption class="mt-3 px-1 text-xs sm:text-sm italic text-muted leading-relaxed">
               Lãnh đạo PETROVIETNAM chủ trì họp giao ban chỉ đạo đôn đốc tiến độ sản xuất kinh doanh và các dự án trọng điểm.
             </figcaption>
           </figure>
 
-          <figure class="flex flex-col">
-            <div class="photo-frame aspect-[16/10] w-full cursor-zoom-in" data-lightbox="2">
+          <figure class="diptych-item flex flex-col">
+            <div class="photo-frame w-full h-[280px] sm:h-[380px] lg:h-[460px] xl:h-[520px] cursor-zoom-in" data-lightbox="2">
               <img
                 src="/assets/aistudio/PVN_2_389f3bb2.jpg"
                 alt="Đội ngũ kỹ sư, chuyên gia và người lao động Dầu khí bám giàn, bám biển ngày đêm"
@@ -835,7 +946,7 @@
                 class="w-full h-full object-cover object-top"
               />
             </div>
-            <figcaption class="mt-3 text-xs sm:text-sm italic text-muted leading-relaxed">
+            <figcaption class="mt-3 px-1 text-xs sm:text-sm italic text-muted leading-relaxed">
               Đội ngũ kỹ sư, chuyên gia và người lao động Dầu khí bám giàn, bám biển ngày đêm, làm chủ công nghệ hiện đại và giữ nhịp sản xuất an toàn tuyệt đối.
             </figcaption>
           </figure>
@@ -846,9 +957,188 @@
     <!-- SECTION 02: Vững trụ cột cung ứng năng lượng -->
     <section id="cung-ung" aria-labelledby="heading-cung-ung" class="py-16 sm:py-24 bg-limestone/45 border-y border-hairline scroll-mt-16">
       <div class="max-w-3xl mx-auto px-5 sm:px-8">
-        <div class="reveal-block">
-          <h2 id="heading-cung-ung" class="balance-title font-sans font-extrabold uppercase section-stit text-[#0066B3] text-2xl sm:text-3xl lg:text-[2.1rem]">
-            Vững trụ cột cung ứng năng lượng
+        <div class="reveal-block text-center">
+          <!-- Transparent Oil & Energy Supply Chain Icon with Circular Orbit Animation -->
+          <div class="inline-block w-48 sm:w-56 md:w-64 mb-5 mx-auto select-none" aria-hidden="true">
+            <svg viewBox="0 0 320 290" class="w-full h-auto block overflow-visible">
+              <!-- Soft Translucent Decorative Halos (Transparent Background) -->
+              <circle cx="146" cy="210" r="64" fill="#14BAC9" fill-opacity="0.22" />
+              <circle cx="204" cy="166" r="28" fill="#14BAC9" fill-opacity="0.34" />
+
+              <!-- Counter-Rotating Subtle Inner Guide Arc -->
+              <g class="energy-orbit-inner">
+                <circle
+                  cx="168"
+                  cy="152"
+                  r="82"
+                  fill="none"
+                  stroke="#0284C7"
+                  stroke-opacity="0.22"
+                  stroke-width="1.5"
+                  stroke-dasharray="28 18 10 18"
+                />
+              </g>
+
+              <!-- Rotating Dashed Circular Orbit Ring with Traveling Energy Nodes -->
+              <g class="energy-orbit-ring">
+                <circle
+                  cx="168"
+                  cy="152"
+                  r="98"
+                  fill="none"
+                  stroke="#0E9BB5"
+                  stroke-width="2.5"
+                  stroke-dasharray="7 7"
+                  stroke-linecap="round"
+                />
+                <!-- Traveling orbital beads around the ring -->
+                <circle cx="266" cy="152" r="5.5" fill="#0E9BB5" />
+                <circle cx="266" cy="152" r="9.5" fill="#0E9BB5" fill-opacity="0.22" />
+                <circle cx="119" cy="67" r="4.5" fill="#F59E0B" />
+                <circle cx="119" cy="237" r="4.5" fill="#0284C7" />
+              </g>
+
+              <!-- 1. Falling Cyan Oil Droplet above Rig Tower -->
+              <g class="energy-drop-bob">
+                <path
+                  d="M78 46 C78 46 66 64 66 72 C66 78.6 71.4 84 78 84 C84.6 84 90 78.6 90 72 C90 64 78 46 78 46 Z"
+                  fill="#12B8CC"
+                />
+                <path
+                  d="M81 60 C83 64 85 69 84.5 73"
+                  fill="none"
+                  stroke="#CFFAFE"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </g>
+
+              <!-- 2. Top Fuel Jerrycan with Orange Droplet Emblem -->
+              <g transform="translate(106, 26)">
+                <!-- Spout & nozzle -->
+                <path d="M-8 12 L10 12 L19 21 L14 26 L7 18 L-8 18 Z" fill="#0F3142" />
+                <rect x="11" y="14" width="12" height="6" rx="1.5" transform="rotate(-42 17 17)" fill="#155E75" />
+                <!-- Main jerrycan body -->
+                <path
+                  d="M22 10 L58 10 C63 10 67 14 67 19 L67 74 C67 79 63 83 58 83 L16 83 C11 83 7 79 7 74 L7 25 Z"
+                  fill="#0F3142"
+                />
+                <!-- Top handle cutout -->
+                <rect x="29" y="17" width="24" height="7" rx="3.5" fill="#F6F4EF" />
+                <!-- Inner teal bevel panel -->
+                <rect x="15" y="31" width="44" height="44" rx="5" fill="#134E5C" />
+                <!-- Orange droplet badge -->
+                <circle cx="37" cy="53" r="11" fill="#F59E0B" />
+                <path
+                  d="M37 45 C37 45 31.8 52 31.8 55.4 C31.8 58.3 34.1 60.6 37 60.6 C39.9 60.6 42.2 58.3 42.2 55.4 C42.2 52 37 45 37 45 Z"
+                  fill="#0F3142"
+                />
+              </g>
+
+              <!-- 3. Top-Right Pipeline Valve Medallion -->
+              <g transform="translate(226, 86)">
+                <circle cx="0" cy="0" r="28" fill="#12B8CC" />
+                <!-- Valve stem & handwheel -->
+                <rect x="-12" y="-17" width="24" height="3.8" rx="1.9" fill="#B6F0EA" />
+                <rect x="-2.4" y="-15" width="4.8" height="10" fill="#B6F0EA" />
+                <!-- Left & right flanges -->
+                <rect x="-22" y="-8" width="4.5" height="20" rx="1.5" fill="#B6F0EA" />
+                <rect x="17.5" y="-8" width="4.5" height="20" rx="1.5" fill="#B6F0EA" />
+                <!-- Pipe body & central valve bulb -->
+                <rect x="-18" y="-3" width="36" height="10" fill="#B6F0EA" />
+                <circle cx="0" cy="2" r="10.5" fill="#B6F0EA" />
+                <circle cx="0" cy="2" r="4" fill="#12B8CC" />
+              </g>
+
+              <!-- 4. Mid-Right Oil Tanker Ship -->
+              <g transform="translate(194, 130)">
+                <!-- Masts & cranes -->
+                <rect x="6" y="-4" width="2.4" height="36" fill="#0F3142" />
+                <circle cx="7.2" cy="-5" r="2.2" fill="#0F3142" />
+                <rect x="34" y="14" width="2.2" height="18" fill="#155E75" />
+                <rect x="60" y="14" width="2.2" height="18" fill="#155E75" />
+                <!-- Stern bridge & funnel -->
+                <rect x="86" y="1" width="3.5" height="11" fill="#0F3142" />
+                <rect x="94" y="-3" width="4.5" height="15" fill="#155E75" />
+                <rect x="74" y="10" width="31" height="5" rx="1" fill="#155E75" />
+                <rect x="78" y="15" width="25" height="17" fill="#0F3142" />
+                <!-- Amber bridge windows -->
+                <rect x="81" y="19" width="8" height="5.5" rx="0.8" fill="#F59E0B" />
+                <rect x="92" y="19" width="8" height="5.5" rx="0.8" fill="#F59E0B" />
+                <!-- Hull -->
+                <path d="M0 32 L111 32 C110 47 98 56 80 56 L26 56 C10 56 1 46 0 32 Z" fill="#0F3142" />
+                <path d="M6 39 L105 39" stroke="#188FA7" stroke-width="2" stroke-opacity="0.7" />
+              </g>
+
+              <!-- 5. Bottom-Left Offshore Platform & Lattice Derrick -->
+              <g transform="translate(36, 94)">
+                <!-- Left vertical lattice mast -->
+                <g stroke="#14697B" stroke-width="2.6" fill="none" stroke-linejoin="round">
+                  <line x1="25" y1="0" x2="25" y2="112" />
+                  <line x1="55" y1="0" x2="55" y2="112" />
+                  <line x1="25" y1="12" x2="55" y2="12" />
+                  <line x1="25" y1="32" x2="55" y2="32" />
+                  <line x1="25" y1="52" x2="55" y2="52" />
+                  <line x1="25" y1="72" x2="55" y2="72" />
+                  <line x1="25" y1="92" x2="55" y2="92" />
+                  <line x1="25" y1="12" x2="55" y2="32" />
+                  <line x1="55" y1="12" x2="25" y2="32" />
+                  <line x1="25" y1="32" x2="55" y2="52" />
+                  <line x1="55" y1="32" x2="25" y2="52" />
+                  <line x1="25" y1="52" x2="55" y2="72" />
+                  <line x1="55" y1="52" x2="25" y2="72" />
+                  <line x1="25" y1="72" x2="55" y2="92" />
+                  <line x1="55" y1="72" x2="25" y2="92" />
+                  <line x1="25" y1="92" x2="55" y2="112" />
+                  <line x1="55" y1="92" x2="25" y2="112" />
+                </g>
+                <!-- Right tapered A-frame derrick -->
+                <g stroke="#0F3142" stroke-width="2.8" fill="none" stroke-linejoin="round">
+                  <rect x="91" y="50" width="18" height="6" fill="#0F3142" stroke="none" />
+                  <line x1="94" y1="55" x2="72" y2="144" />
+                  <line x1="106" y1="55" x2="128" y2="144" />
+                  <line x1="90" y1="74" x2="110" y2="74" />
+                  <line x1="85" y1="96" x2="115" y2="96" />
+                  <line x1="79" y1="119" x2="121" y2="119" />
+                  <line x1="90" y1="74" x2="115" y2="96" />
+                  <line x1="110" y1="74" x2="85" y2="96" />
+                  <line x1="85" y1="96" x2="121" y2="119" />
+                  <line x1="115" y1="96" x2="79" y2="119" />
+                  <line x1="79" y1="119" x2="128" y2="144" />
+                  <line x1="121" y1="119" x2="72" y2="144" />
+                </g>
+                <!-- Control house -->
+                <rect x="13" y="112" width="44" height="32" fill="#0F3142" />
+                <rect x="20" y="120" width="12" height="8" rx="1" fill="#F59E0B" />
+                <rect x="37" y="120" width="12" height="8" rx="1" fill="#F59E0B" />
+                <!-- Platform deck & legs -->
+                <rect x="4" y="142" width="138" height="14" rx="2" fill="#0F3142" />
+                <rect x="15" y="156" width="5" height="14" rx="1" fill="#0F3142" />
+                <rect x="44" y="156" width="5" height="14" rx="1" fill="#0F3142" />
+                <rect x="96" y="156" width="5" height="14" rx="1" fill="#0F3142" />
+                <rect x="126" y="156" width="5" height="14" rx="1" fill="#0F3142" />
+              </g>
+
+              <!-- 6. Bottom-Right Oil Barrel Drum with Orange Droplet Emblem -->
+              <g transform="translate(212, 212)">
+                <path d="M4 6 L56 6 L56 62 C56 66 44 69 30 69 C16 69 4 66 4 62 Z" fill="#0F3142" />
+                <ellipse cx="30" cy="6" rx="26" ry="5.5" fill="#185C6E" />
+                <ellipse cx="30" cy="6" rx="22" ry="3.6" fill="#0D2A3A" />
+                <!-- Barrel ridges -->
+                <path d="M2 23 C12 26.5 48 26.5 58 23" fill="none" stroke="#197285" stroke-width="3" stroke-linecap="round" />
+                <path d="M2 46 C12 49.5 48 49.5 58 46" fill="none" stroke="#197285" stroke-width="3" stroke-linecap="round" />
+                <!-- Orange droplet badge -->
+                <circle cx="30" cy="36" r="8.5" fill="#F59E0B" />
+                <path
+                  d="M30 30 C30 30 26 35.4 26 38 C26 40.2 27.8 42 30 42 C32.2 42 34 40.2 34 38 C34 35.4 30 30 30 30 Z"
+                  fill="#0F3142"
+                />
+              </g>
+            </svg>
+          </div>
+
+          <h2 id="heading-cung-ung" class="font-sans font-extrabold uppercase section-stit text-[#0066B3] text-2xl sm:text-3xl lg:text-[2.1rem]">
+            Vững trụ cột<br />cung ứng năng lượng
           </h2>
           <div class="w-full h-px bg-hairline mt-6 mb-9" aria-hidden="true"></div>
         </div>
@@ -865,16 +1155,16 @@
 
       <!-- Interactive Energy Production Cards (No Duplicate Table) -->
       <div class="max-w-5xl mx-auto px-5 sm:px-8 mt-12 sm:mt-16 reveal-block bar-animate">
-        <div class="bg-white border border-hairline p-5 sm:p-8 lg:p-10">
+        <div class="bg-[#ECF6FF] border border-[#C5E0FA] rounded-2xl p-5 sm:p-8 lg:p-10 shadow-[0_14px_34px_-22px_rgba(0,102,179,0.22)]">
           <!-- Interactive Mode Switcher using exact table column titles -->
-          <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-hairline">
-            <div role="tablist" aria-label="Chế độ xem sản lượng năng lượng" class="inline-flex flex-wrap items-center gap-1 p-1 bg-limestone">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#C5E0FA]">
+            <div role="tablist" aria-label="Chế độ xem sản lượng năng lượng" class="inline-flex flex-wrap items-center gap-1 p-1 bg-[#D9ECFE] rounded-xl">
               <button
                 type="button"
                 role="tab"
                 aria-selected="true"
                 data-prod-mode="value"
-                class="prod-mode-tab min-h-[40px] px-4 py-2 text-xs sm:text-sm font-semibold bg-petroNavy text-white transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroBlue"
+                class="prod-mode-tab min-h-[40px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-petroNavy text-white transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroBlue"
               >
                 Ước cả năm 2026
               </button>
@@ -883,7 +1173,7 @@
                 role="tab"
                 aria-selected="false"
                 data-prod-mode="plan"
-                class="prod-mode-tab min-h-[40px] px-4 py-2 text-xs sm:text-sm font-medium text-muted hover:text-petroNavy transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroBlue"
+                class="prod-mode-tab min-h-[40px] px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-petroNavy/75 hover:text-petroNavy transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroBlue"
               >
                 So với KH năm
               </button>
@@ -892,112 +1182,117 @@
                 role="tab"
                 aria-selected="false"
                 data-prod-mode="yoy"
-                class="prod-mode-tab min-h-[40px] px-4 py-2 text-xs sm:text-sm font-medium text-muted hover:text-petroNavy transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroBlue"
+                class="prod-mode-tab min-h-[40px] px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-petroNavy/75 hover:text-petroNavy transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroBlue"
               >
                 So với 2025
               </button>
             </div>
           </div>
 
-          <!-- 5 Interactive Energy Output Cards -->
+          <!-- 5 Interactive Energy Output Cards (Staggered Entrance & Light-Blue Theme) -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-5 mt-6">
             <button
               type="button"
               data-prod-index="0"
-              class="prod-card interactive-card is-selected lg:col-span-2 text-left p-5 bg-paper border border-hairline flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroBlue"
+              style="--stagger-i: 0;"
+              class="prod-card stagger-box interactive-card is-selected lg:col-span-2 text-left p-5 bg-gradient-to-br from-[#F8FCFF] to-[#E1F0FE] border border-[#BBD9F8] rounded-xl flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroBlue"
             >
-              <span class="text-xs font-semibold text-muted leading-snug">Khai thác dầu thô</span>
+              <span class="text-xs font-bold text-petroNavy/75 leading-snug">Khai thác dầu thô</span>
               <div class="mt-4">
-                <div class="prod-primary-metric font-mono font-semibold text-2xl sm:text-[1.7rem] text-petroNavy tabular-nums leading-tight">11,01</div>
-                <div class="prod-sub-unit text-xs text-muted mt-1">triệu tấn</div>
+                <div class="prod-primary-metric font-mono font-extrabold text-2xl sm:text-[1.9rem] text-petroNavy tabular-nums leading-tight">11,01</div>
+                <div class="prod-sub-unit text-xs font-medium text-petroNavy/70 mt-1">triệu tấn</div>
               </div>
-              <div class="mt-4 w-full h-1.5 bg-hairline overflow-hidden">
-                <div class="prod-card-bar bar-fill h-full bg-petroNavy" style="--bar-scale: 0.72;"></div>
+              <div class="mt-4 w-full h-2 bg-[#CBE4FA] rounded-full overflow-hidden">
+                <div class="prod-card-bar bar-fill h-full bg-petroNavy rounded-full" style="--bar-scale: 0.72;"></div>
               </div>
-              <div class="mt-3 flex items-center justify-between text-xs font-mono tabular-nums text-muted">
-                <span class="text-petroBlue font-medium">Đạt 100%</span>
+              <div class="mt-3 flex items-center justify-between text-xs font-mono tabular-nums text-petroNavy/60">
+                <span class="text-[#0066B3] font-bold">Đạt 100%</span>
                 <span aria-hidden="true">·</span>
-                <span class="text-petroRed font-medium">Tăng 10,3%</span>
+                <span class="text-petroRed font-bold">Tăng 10,3%</span>
               </div>
             </button>
 
             <button
               type="button"
               data-prod-index="1"
-              class="prod-card interactive-card lg:col-span-2 text-left p-5 bg-paper border border-hairline flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroBlue"
+              style="--stagger-i: 1;"
+              class="prod-card stagger-box interactive-card lg:col-span-2 text-left p-5 bg-gradient-to-br from-[#F8FCFF] to-[#E1F0FE] border border-[#BBD9F8] rounded-xl flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroBlue"
             >
-              <span class="text-xs font-semibold text-muted leading-snug">Khai thác khí</span>
+              <span class="text-xs font-bold text-petroNavy/75 leading-snug">Khai thác khí</span>
               <div class="mt-4">
-                <div class="prod-primary-metric font-mono font-semibold text-2xl sm:text-[1.7rem] text-petroNavy tabular-nums leading-tight">6,39</div>
-                <div class="prod-sub-unit text-xs text-muted mt-1">tỷ m³</div>
+                <div class="prod-primary-metric font-mono font-extrabold text-2xl sm:text-[1.9rem] text-petroNavy tabular-nums leading-tight">6,39</div>
+                <div class="prod-sub-unit text-xs font-medium text-petroNavy/70 mt-1">tỷ m³</div>
               </div>
-              <div class="mt-4 w-full h-1.5 bg-hairline overflow-hidden">
-                <div class="prod-card-bar bar-fill h-full bg-petroBlue" style="--bar-scale: 0.80;"></div>
+              <div class="mt-4 w-full h-2 bg-[#CBE4FA] rounded-full overflow-hidden">
+                <div class="prod-card-bar bar-fill h-full bg-[#0066B3] rounded-full" style="--bar-scale: 0.80;"></div>
               </div>
-              <div class="mt-3 flex items-center justify-between text-xs font-mono tabular-nums text-muted">
-                <span class="text-petroBlue font-medium">Vượt 6,5%</span>
+              <div class="mt-3 flex items-center justify-between text-xs font-mono tabular-nums text-petroNavy/60">
+                <span class="text-[#0066B3] font-bold">Vượt 6,5%</span>
                 <span aria-hidden="true">·</span>
-                <span class="text-petroRed font-medium">Tăng 7,5%</span>
+                <span class="text-petroRed font-bold">Tăng 7,5%</span>
               </div>
             </button>
 
             <button
               type="button"
               data-prod-index="2"
-              class="prod-card interactive-card lg:col-span-2 text-left p-5 bg-paper border border-hairline flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroBlue"
+              style="--stagger-i: 2;"
+              class="prod-card stagger-box interactive-card lg:col-span-2 text-left p-5 bg-gradient-to-br from-[#F8FCFF] to-[#E1F0FE] border border-[#BBD9F8] rounded-xl flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroBlue"
             >
-              <span class="text-xs font-semibold text-muted leading-snug">Sản xuất điện</span>
+              <span class="text-xs font-bold text-petroNavy/75 leading-snug">Sản xuất điện</span>
               <div class="mt-4">
-                <div class="prod-primary-metric font-mono font-semibold text-2xl sm:text-[1.7rem] text-petroNavy tabular-nums leading-tight">40,63</div>
-                <div class="prod-sub-unit text-xs text-muted mt-1">tỷ kWh</div>
+                <div class="prod-primary-metric font-mono font-extrabold text-2xl sm:text-[1.9rem] text-petroNavy tabular-nums leading-tight">40,63</div>
+                <div class="prod-sub-unit text-xs font-medium text-petroNavy/70 mt-1">tỷ kWh</div>
               </div>
-              <div class="mt-4 w-full h-1.5 bg-hairline overflow-hidden">
-                <div class="prod-card-bar bar-fill h-full bg-petroRed" style="--bar-scale: 1;"></div>
+              <div class="mt-4 w-full h-2 bg-[#CBE4FA] rounded-full overflow-hidden">
+                <div class="prod-card-bar bar-fill h-full bg-petroRed rounded-full" style="--bar-scale: 1;"></div>
               </div>
-              <div class="mt-3 flex items-center justify-between text-xs font-mono tabular-nums text-muted">
-                <span class="text-petroBlue font-medium">Vượt 17,7%</span>
+              <div class="mt-3 flex items-center justify-between text-xs font-mono tabular-nums text-petroNavy/60">
+                <span class="text-[#0066B3] font-bold">Vượt 17,7%</span>
                 <span aria-hidden="true">·</span>
-                <span class="text-petroRed font-medium">Tăng 29,7%</span>
+                <span class="text-petroRed font-bold">Tăng 29,7%</span>
               </div>
             </button>
 
             <button
               type="button"
               data-prod-index="3"
-              class="prod-card interactive-card lg:col-span-3 text-left p-5 bg-paper border border-hairline flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroBlue"
+              style="--stagger-i: 3;"
+              class="prod-card stagger-box interactive-card lg:col-span-3 text-left p-5 bg-gradient-to-br from-[#F8FCFF] to-[#E1F0FE] border border-[#BBD9F8] rounded-xl flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroBlue"
             >
-              <span class="text-xs font-semibold text-muted leading-snug">Sản xuất xăng dầu (gồm NSRP)</span>
+              <span class="text-xs font-bold text-petroNavy/75 leading-snug">Sản xuất xăng dầu (gồm NSRP)</span>
               <div class="mt-4">
-                <div class="prod-primary-metric font-mono font-semibold text-2xl sm:text-[1.7rem] text-petroNavy tabular-nums leading-tight">18,45</div>
-                <div class="prod-sub-unit text-xs text-muted mt-1">triệu tấn</div>
+                <div class="prod-primary-metric font-mono font-extrabold text-2xl sm:text-[1.9rem] text-petroNavy tabular-nums leading-tight">18,45</div>
+                <div class="prod-sub-unit text-xs font-medium text-petroNavy/70 mt-1">triệu tấn</div>
               </div>
-              <div class="mt-4 w-full h-1.5 bg-hairline overflow-hidden">
-                <div class="prod-card-bar bar-fill h-full bg-petroGold" style="--bar-scale: 0.96;"></div>
+              <div class="mt-4 w-full h-2 bg-[#CBE4FA] rounded-full overflow-hidden">
+                <div class="prod-card-bar bar-fill h-full bg-petroGold rounded-full" style="--bar-scale: 0.96;"></div>
               </div>
-              <div class="mt-3 flex items-center justify-between text-xs font-mono tabular-nums text-muted">
-                <span class="text-petroBlue font-medium">Vượt 16,2%</span>
+              <div class="mt-3 flex items-center justify-between text-xs font-mono tabular-nums text-petroNavy/60">
+                <span class="text-[#0066B3] font-bold">Vượt 16,2%</span>
                 <span aria-hidden="true">·</span>
-                <span class="text-petroRed font-medium">Tăng 11,8%</span>
+                <span class="text-petroRed font-bold">Tăng 11,8%</span>
               </div>
             </button>
 
             <button
               type="button"
               data-prod-index="4"
-              class="prod-card interactive-card sm:col-span-2 lg:col-span-3 text-left p-5 bg-paper border border-hairline flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroBlue"
+              style="--stagger-i: 4;"
+              class="prod-card stagger-box interactive-card sm:col-span-2 lg:col-span-3 text-left p-5 bg-gradient-to-br from-[#F8FCFF] to-[#E1F0FE] border border-[#BBD9F8] rounded-xl flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroBlue"
             >
-              <span class="text-xs font-semibold text-muted leading-snug">Sản xuất urê</span>
+              <span class="text-xs font-bold text-petroNavy/75 leading-snug">Sản xuất urê</span>
               <div class="mt-4">
-                <div class="prod-primary-metric font-mono font-semibold text-2xl sm:text-[1.7rem] text-petroNavy tabular-nums leading-tight">1,90</div>
-                <div class="prod-sub-unit text-xs text-muted mt-1">triệu tấn</div>
+                <div class="prod-primary-metric font-mono font-extrabold text-2xl sm:text-[1.9rem] text-petroNavy tabular-nums leading-tight">1,90</div>
+                <div class="prod-sub-unit text-xs font-medium text-petroNavy/70 mt-1">triệu tấn</div>
               </div>
-              <div class="mt-4 w-full h-1.5 bg-hairline overflow-hidden">
-                <div class="prod-card-bar bar-fill h-full bg-petroBlue" style="--bar-scale: 0.77;"></div>
+              <div class="mt-4 w-full h-2 bg-[#CBE4FA] rounded-full overflow-hidden">
+                <div class="prod-card-bar bar-fill h-full bg-[#0066B3] rounded-full" style="--bar-scale: 0.77;"></div>
               </div>
-              <div class="mt-3 flex items-center justify-between text-xs font-mono tabular-nums text-muted">
-                <span class="text-petroBlue font-medium">Vượt 3,9%</span>
+              <div class="mt-3 flex items-center justify-between text-xs font-mono tabular-nums text-petroNavy/60">
+                <span class="text-[#0066B3] font-bold">Vượt 3,9%</span>
                 <span aria-hidden="true">·</span>
-                <span class="text-muted">—</span>
+                <span class="text-petroNavy/50 font-bold">—</span>
               </div>
             </button>
           </div>
@@ -1120,16 +1415,16 @@
 
       <!-- Interactive Schedule Comparison & Verbatim Table 3 -->
       <div class="max-w-5xl mx-auto px-5 sm:px-8 mt-12 reveal-block bar-animate">
-        <div class="bg-white border border-hairline p-5 sm:p-8 lg:p-10">
+        <div class="bg-[#ECF6FF] border border-[#C5E0FA] rounded-2xl p-5 sm:p-8 lg:p-10 shadow-[0_14px_34px_-22px_rgba(0,102,179,0.22)]">
           <!-- Interactive Sort Switcher (using exact table column headers) -->
-          <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-hairline">
-            <div role="tablist" aria-label="Sắp xếp tiến độ công trình" class="inline-flex flex-wrap items-center gap-1 p-1 bg-limestone">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#C5E0FA]">
+            <div role="tablist" aria-label="Sắp xếp tiến độ công trình" class="inline-flex flex-wrap items-center gap-1 p-1 bg-[#D9ECFE] rounded-xl">
               <button
                 type="button"
                 role="tab"
                 aria-selected="true"
                 data-offshore-sort="date"
-                class="offshore-sort-btn min-h-[40px] px-4 py-2 text-xs sm:text-sm font-semibold bg-petroNavy text-white transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroBlue"
+                class="offshore-sort-btn min-h-[40px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-petroNavy text-white transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroBlue"
               >
                 Ngày đưa vào khai thác
               </button>
@@ -1138,7 +1433,7 @@
                 role="tab"
                 aria-selected="false"
                 data-offshore-sort="days"
-                class="offshore-sort-btn min-h-[40px] px-4 py-2 text-xs sm:text-sm font-medium text-muted hover:text-petroNavy transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroBlue"
+                class="offshore-sort-btn min-h-[40px] px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-petroNavy/75 hover:text-petroNavy transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroBlue"
               >
                 Sớm hơn kế hoạch
               </button>
@@ -1146,49 +1441,49 @@
           </div>
 
           <!-- Column Legend matching verbatim headers -->
-          <div class="flex items-center justify-between text-xs font-semibold text-muted pt-5 pb-2">
+          <div class="flex items-center justify-between text-xs font-bold text-petroNavy/70 pt-5 pb-3">
             <span>Mỏ/công trình · Ngày đưa vào khai thác</span>
             <span>Sớm hơn kế hoạch</span>
           </div>
 
-          <!-- Visual Proportional Bars -->
-          <div id="offshore-bars" class="space-y-6 mt-3">
-            <div data-offshore-item="rc12" class="offshore-bar-item">
-              <div class="flex items-baseline justify-between gap-4 mb-2">
+          <!-- Visual Proportional Bars inside Lively Staggered Light-Blue Mini-Boxes -->
+          <div id="offshore-bars" class="space-y-4 mt-2">
+            <div data-offshore-item="rc12" style="--stagger-i: 0;" class="offshore-bar-item stagger-box bg-gradient-to-r from-[#F8FCFF] to-[#E3F1FE] border border-[#BBD9F8] rounded-xl p-4 sm:p-5 hover:border-[#0066B3] hover:-translate-y-0.5 transition-all">
+              <div class="flex items-baseline justify-between gap-4 mb-2.5">
                 <div class="flex items-baseline gap-3">
-                  <span class="font-display font-bold text-lg text-petroNavy">RC-12</span>
-                  <span class="font-mono text-xs text-muted tabular-nums">11/9/2026</span>
+                  <span class="font-sans font-extrabold text-base sm:text-lg text-petroNavy">RC-12</span>
+                  <span class="font-mono text-xs sm:text-sm font-bold text-petroNavy/70 tabular-nums">11/9/2026</span>
                 </div>
-                <span class="font-mono text-sm font-semibold text-petroRed tabular-nums">85 ngày</span>
+                <span class="font-mono text-sm sm:text-base font-extrabold text-petroRed tabular-nums">85 ngày</span>
               </div>
-              <div class="w-full h-2.5 bg-limestone overflow-hidden">
-                <div class="bar-fill h-full bg-petroRed" style="--bar-scale: 1;"></div>
+              <div class="w-full h-2.5 bg-[#CBE4FA] rounded-full overflow-hidden">
+                <div class="bar-fill h-full bg-petroRed rounded-full" style="--bar-scale: 1;"></div>
               </div>
             </div>
 
-            <div data-offshore-item="ldv" class="offshore-bar-item">
-              <div class="flex items-baseline justify-between gap-4 mb-2">
+            <div data-offshore-item="ldv" style="--stagger-i: 1;" class="offshore-bar-item stagger-box bg-gradient-to-r from-[#F8FCFF] to-[#E3F1FE] border border-[#BBD9F8] rounded-xl p-4 sm:p-5 hover:border-[#0066B3] hover:-translate-y-0.5 transition-all">
+              <div class="flex items-baseline justify-between gap-4 mb-2.5">
                 <div class="flex items-baseline gap-3">
-                  <span class="font-display font-bold text-lg text-petroNavy">Lạc Đà Vàng</span>
-                  <span class="font-mono text-xs text-muted tabular-nums">27/9/2026</span>
+                  <span class="font-sans font-extrabold text-base sm:text-lg text-petroNavy">Lạc Đà Vàng</span>
+                  <span class="font-mono text-xs sm:text-sm font-bold text-petroNavy/70 tabular-nums">27/9/2026</span>
                 </div>
-                <span class="font-mono text-sm font-semibold text-petroBlue tabular-nums">4 ngày</span>
+                <span class="font-mono text-sm sm:text-base font-extrabold text-[#0066B3] tabular-nums">4 ngày</span>
               </div>
-              <div class="w-full h-2.5 bg-limestone overflow-hidden">
-                <div class="bar-fill h-full bg-petroBlue" style="--bar-scale: 0.06;"></div>
+              <div class="w-full h-2.5 bg-[#CBE4FA] rounded-full overflow-hidden">
+                <div class="bar-fill h-full bg-[#0066B3] rounded-full" style="--bar-scale: 0.06;"></div>
               </div>
             </div>
 
-            <div data-offshore-item="bk26" class="offshore-bar-item">
-              <div class="flex items-baseline justify-between gap-4 mb-2">
+            <div data-offshore-item="bk26" style="--stagger-i: 2;" class="offshore-bar-item stagger-box bg-gradient-to-r from-[#F8FCFF] to-[#E3F1FE] border border-[#BBD9F8] rounded-xl p-4 sm:p-5 hover:border-[#0066B3] hover:-translate-y-0.5 transition-all">
+              <div class="flex items-baseline justify-between gap-4 mb-2.5">
                 <div class="flex items-baseline gap-3">
-                  <span class="font-display font-bold text-lg text-petroNavy">Giàn BK-26</span>
-                  <span class="font-mono text-xs text-muted tabular-nums">09/11/2026</span>
+                  <span class="font-sans font-extrabold text-base sm:text-lg text-petroNavy">Giàn BK-26</span>
+                  <span class="font-mono text-xs sm:text-sm font-bold text-petroNavy/70 tabular-nums">09/11/2026</span>
                 </div>
-                <span class="font-mono text-sm font-semibold text-petroGold tabular-nums">36 ngày</span>
+                <span class="font-mono text-sm sm:text-base font-extrabold text-petroGold tabular-nums">36 ngày</span>
               </div>
-              <div class="w-full h-2.5 bg-limestone overflow-hidden">
-                <div class="bar-fill h-full bg-petroGold" style="--bar-scale: 0.424;"></div>
+              <div class="w-full h-2.5 bg-[#CBE4FA] rounded-full overflow-hidden">
+                <div class="bar-fill h-full bg-petroGold rounded-full" style="--bar-scale: 0.424;"></div>
               </div>
             </div>
           </div>
@@ -1239,52 +1534,52 @@
 
       <!-- Capacity Visual Bars (vs 100% Design Baseline, No Duplicate Table) -->
       <div class="max-w-5xl mx-auto px-5 sm:px-8 mt-12 reveal-block bar-animate">
-        <div class="bg-white border border-hairline p-5 sm:p-8 lg:p-10">
+        <div class="bg-[#ECF6FF] border border-[#C5E0FA] rounded-2xl p-5 sm:p-8 lg:p-10 shadow-[0_14px_34px_-22px_rgba(0,102,179,0.22)]">
           <!-- Column Legend matching verbatim headers -->
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-hairline text-xs font-semibold text-muted">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-5 mb-5 border-b border-[#C5E0FA] text-xs font-bold text-petroNavy/70">
             <span>Nhà máy</span>
             <span>Công suất vận hành bình quân 11 tháng năm 2026</span>
           </div>
 
           <!-- Interactive Capacity Meter Bars -->
-          <div class="space-y-6">
-            <div>
-              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-                <span class="font-semibold text-petroNavy text-sm sm:text-base">Nhà máy Lọc dầu Dung Quất</span>
-                <span class="font-mono font-semibold text-base sm:text-lg text-petroRed tabular-nums">123%</span>
+          <div class="space-y-4">
+            <div style="--stagger-i: 0;" class="stagger-box bg-gradient-to-r from-[#F8FCFF] to-[#E3F1FE] border border-[#BBD9F8] rounded-xl p-4 sm:p-5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2.5">
+                <span class="font-bold text-petroNavy text-sm sm:text-base">Nhà máy Lọc dầu Dung Quất</span>
+                <span class="font-mono font-extrabold text-base sm:text-lg text-petroRed tabular-nums">123%</span>
               </div>
-              <div class="relative w-full h-3 bg-limestone overflow-hidden">
-                <div class="bar-fill h-full bg-petroRed" style="--bar-scale: 0.946;"></div>
+              <div class="relative w-full h-3 bg-[#CBE4FA] rounded-full overflow-hidden">
+                <div class="bar-fill h-full bg-petroRed rounded-full" style="--bar-scale: 0.946;"></div>
                 <div class="absolute top-0 bottom-0 w-px bg-petroNavy/60" style="left: 76.9%;" aria-hidden="true"></div>
               </div>
             </div>
 
-            <div>
-              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-                <span class="font-semibold text-petroNavy text-sm sm:text-base">Nhà máy Lọc dầu Nghi Sơn</span>
-                <span class="font-mono font-semibold text-sm sm:text-base text-petroBlue tabular-nums">114,5% công suất thiết kế</span>
+            <div style="--stagger-i: 1;" class="stagger-box bg-gradient-to-r from-[#F8FCFF] to-[#E3F1FE] border border-[#BBD9F8] rounded-xl p-4 sm:p-5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2.5">
+                <span class="font-bold text-petroNavy text-sm sm:text-base">Nhà máy Lọc dầu Nghi Sơn</span>
+                <span class="font-mono font-extrabold text-sm sm:text-base text-[#0066B3] tabular-nums">114,5% công suất thiết kế</span>
               </div>
-              <div class="relative w-full h-3 bg-limestone overflow-hidden">
-                <div class="bar-fill h-full bg-petroBlue" style="--bar-scale: 0.881;"></div>
+              <div class="relative w-full h-3 bg-[#CBE4FA] rounded-full overflow-hidden">
+                <div class="bar-fill h-full bg-[#0066B3] rounded-full" style="--bar-scale: 0.881;"></div>
                 <div class="absolute top-0 bottom-0 w-px bg-petroNavy/60" style="left: 76.9%;" aria-hidden="true"></div>
               </div>
             </div>
 
-            <div>
-              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-                <span class="font-semibold text-petroNavy text-sm sm:text-base">Nhà máy Đạm Phú Mỹ và Đạm Cà Mau</span>
-                <span class="font-mono font-semibold text-sm sm:text-base text-petroGold tabular-nums">115–119,7% công suất thiết kế</span>
+            <div style="--stagger-i: 2;" class="stagger-box bg-gradient-to-r from-[#F8FCFF] to-[#E3F1FE] border border-[#BBD9F8] rounded-xl p-4 sm:p-5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2.5">
+                <span class="font-bold text-petroNavy text-sm sm:text-base">Nhà máy Đạm Phú Mỹ và Đạm Cà Mau</span>
+                <span class="font-mono font-extrabold text-sm sm:text-base text-petroGold tabular-nums">115–119,7% công suất thiết kế</span>
               </div>
-              <div class="relative w-full h-3 bg-limestone overflow-hidden">
-                <div class="bar-fill h-full bg-petroGold" style="--bar-scale: 0.921;"></div>
+              <div class="relative w-full h-3 bg-[#CBE4FA] rounded-full overflow-hidden">
+                <div class="bar-fill h-full bg-petroGold rounded-full" style="--bar-scale: 0.921;"></div>
                 <div class="absolute top-0 bottom-0 w-px bg-petroNavy/60" style="left: 76.9%;" aria-hidden="true"></div>
               </div>
             </div>
 
-            <div class="relative h-5 text-[11px] font-mono text-muted tabular-nums select-none" aria-hidden="true">
-              <span class="absolute left-0">0%</span>
-              <span class="absolute -translate-x-1/2 font-semibold text-petroNavy" style="left: 76.9%;">100%</span>
-              <span class="absolute right-0">130%</span>
+            <div class="relative h-5 text-[11px] font-mono font-bold text-petroNavy/65 tabular-nums select-none px-4" aria-hidden="true">
+              <span class="absolute left-4">0%</span>
+              <span class="absolute -translate-x-1/2 font-extrabold text-petroNavy" style="left: 76.9%;">100%</span>
+              <span class="absolute right-4">130%</span>
             </div>
           </div>
         </div>
@@ -1370,7 +1665,7 @@
     </section>
 
     <!-- SECTION 06: TỐC ĐỘ CÁN ĐÍCH ẤN TƯỢNG -->
-    <section id="can-dich" aria-labelledby="heading-can-dich" class="py-16 sm:py-24 scroll-mt-16">
+    <section id="can-dich" aria-labelledby="heading-can-dich" class="pt-16 sm:pt-24 pb-0 scroll-mt-16">
       <div class="max-w-3xl mx-auto px-5 sm:px-8">
         <div class="reveal-block">
           <h2 id="heading-can-dich" class="balance-title font-sans font-extrabold uppercase section-stit text-[#0066B3] text-2xl sm:text-3xl lg:text-[2.1rem]">
@@ -1388,92 +1683,92 @@
 
       <!-- Interactive Early Finish Visualizer (No Duplicate Table) -->
       <div class="max-w-5xl mx-auto px-5 sm:px-8 mt-12 reveal-block bar-animate">
-        <div class="bg-white border border-hairline p-5 sm:p-8 lg:p-10">
+        <div class="bg-[#ECF6FF] border border-[#C5E0FA] rounded-2xl p-5 sm:p-8 lg:p-10 shadow-[0_14px_34px_-22px_rgba(0,102,179,0.22)]">
           <!-- Column Legend matching verbatim headers -->
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-hairline text-xs font-semibold text-muted">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-5 mb-5 border-b border-[#C5E0FA] text-xs font-bold text-petroNavy/70">
             <span>Chỉ tiêu</span>
             <span>Kết quả 11 tháng · Về đích trước KH năm</span>
           </div>
 
-          <!-- Proportional Ahead-of-Schedule Bars -->
-          <div class="space-y-6">
-            <div class="early-row-visual cursor-pointer transition-opacity" data-early-index="0">
-              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-                <span class="text-sm sm:text-base font-semibold text-petroNavy">Tổng doanh thu toàn Tập đoàn</span>
+          <!-- Proportional Ahead-of-Schedule Bars in Staggered Light-Blue Mini-Boxes -->
+          <div class="space-y-4">
+            <div class="early-row-visual stagger-box bg-gradient-to-r from-[#F8FCFF] to-[#E3F1FE] border border-[#BBD9F8] rounded-xl p-4 sm:p-5 cursor-pointer hover:border-[#0066B3] hover:-translate-y-0.5 transition-all" data-early-index="0" style="--stagger-i: 0;">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2.5">
+                <span class="text-sm sm:text-base font-bold text-petroNavy">Tổng doanh thu toàn Tập đoàn</span>
                 <div class="flex items-baseline gap-3 font-mono text-xs sm:text-sm tabular-nums">
-                  <span class="text-muted">1.475 nghìn tỷ đồng (ước)</span>
-                  <span aria-hidden="true" class="text-hairline">|</span>
-                  <span class="font-semibold text-petroRed">3 tháng</span>
+                  <span class="font-bold text-petroNavy/75">1.475 nghìn tỷ đồng (ước)</span>
+                  <span aria-hidden="true" class="text-[#BBD9F8]">|</span>
+                  <span class="font-extrabold text-petroRed">3 tháng</span>
                 </div>
               </div>
-              <div class="w-full h-2.5 bg-limestone overflow-hidden">
-                <div class="bar-fill h-full bg-petroRed" style="--bar-scale: 1;"></div>
+              <div class="w-full h-2.5 bg-[#CBE4FA] rounded-full overflow-hidden">
+                <div class="bar-fill h-full bg-petroRed rounded-full" style="--bar-scale: 1;"></div>
               </div>
             </div>
 
-            <div class="early-row-visual cursor-pointer transition-opacity" data-early-index="1">
-              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-                <span class="text-sm sm:text-base font-semibold text-petroNavy">Doanh thu hợp nhất</span>
+            <div class="early-row-visual stagger-box bg-gradient-to-r from-[#F8FCFF] to-[#E3F1FE] border border-[#BBD9F8] rounded-xl p-4 sm:p-5 cursor-pointer hover:border-[#0066B3] hover:-translate-y-0.5 transition-all" data-early-index="1" style="--stagger-i: 1;">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2.5">
+                <span class="text-sm sm:text-base font-bold text-petroNavy">Doanh thu hợp nhất</span>
                 <div class="flex items-baseline gap-3 font-mono text-xs sm:text-sm tabular-nums">
-                  <span class="text-muted">925,2 nghìn tỷ đồng (ước)</span>
-                  <span aria-hidden="true" class="text-hairline">|</span>
-                  <span class="font-semibold text-petroRed">3 tháng</span>
+                  <span class="font-bold text-petroNavy/75">925,2 nghìn tỷ đồng (ước)</span>
+                  <span aria-hidden="true" class="text-[#BBD9F8]">|</span>
+                  <span class="font-extrabold text-petroRed">3 tháng</span>
                 </div>
               </div>
-              <div class="w-full h-2.5 bg-limestone overflow-hidden">
-                <div class="bar-fill h-full bg-petroRed" style="--bar-scale: 1;"></div>
+              <div class="w-full h-2.5 bg-[#CBE4FA] rounded-full overflow-hidden">
+                <div class="bar-fill h-full bg-petroRed rounded-full" style="--bar-scale: 1;"></div>
               </div>
             </div>
 
-            <div class="early-row-visual cursor-pointer transition-opacity" data-early-index="2">
-              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-                <span class="text-sm sm:text-base font-semibold text-petroNavy">Nộp ngân sách nhà nước</span>
+            <div class="early-row-visual stagger-box bg-gradient-to-r from-[#F8FCFF] to-[#E3F1FE] border border-[#BBD9F8] rounded-xl p-4 sm:p-5 cursor-pointer hover:border-[#0066B3] hover:-translate-y-0.5 transition-all" data-early-index="2" style="--stagger-i: 2;">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2.5">
+                <span class="text-sm sm:text-base font-bold text-petroNavy">Nộp ngân sách nhà nước</span>
                 <div class="flex items-baseline gap-3 font-mono text-xs sm:text-sm tabular-nums">
-                  <span class="text-muted">167,3 nghìn tỷ đồng</span>
-                  <span aria-hidden="true" class="text-hairline">|</span>
-                  <span class="font-semibold text-petroBlue">2 tháng</span>
+                  <span class="font-bold text-petroNavy/75">167,3 nghìn tỷ đồng</span>
+                  <span aria-hidden="true" class="text-[#BBD9F8]">|</span>
+                  <span class="font-extrabold text-[#0066B3]">2 tháng</span>
                 </div>
               </div>
-              <div class="w-full h-2.5 bg-limestone overflow-hidden">
-                <div class="bar-fill h-full bg-petroBlue" style="--bar-scale: 0.667;"></div>
+              <div class="w-full h-2.5 bg-[#CBE4FA] rounded-full overflow-hidden">
+                <div class="bar-fill h-full bg-[#0066B3] rounded-full" style="--bar-scale: 0.667;"></div>
               </div>
             </div>
 
-            <div class="early-row-visual cursor-pointer transition-opacity" data-early-index="3">
-              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-                <span class="text-sm sm:text-base font-semibold text-petroNavy">Sản xuất điện</span>
+            <div class="early-row-visual stagger-box bg-gradient-to-r from-[#F8FCFF] to-[#E3F1FE] border border-[#BBD9F8] rounded-xl p-4 sm:p-5 cursor-pointer hover:border-[#0066B3] hover:-translate-y-0.5 transition-all" data-early-index="3" style="--stagger-i: 3;">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2.5">
+                <span class="text-sm sm:text-base font-bold text-petroNavy">Sản xuất điện</span>
                 <div class="flex items-baseline gap-3 font-mono text-xs sm:text-sm tabular-nums">
-                  <span class="text-muted">37,41 tỷ kWh</span>
-                  <span aria-hidden="true" class="text-hairline">|</span>
-                  <span class="font-semibold text-petroGold">1 tháng 25 ngày</span>
+                  <span class="font-bold text-petroNavy/75">37,41 tỷ kWh</span>
+                  <span aria-hidden="true" class="text-[#BBD9F8]">|</span>
+                  <span class="font-extrabold text-petroGold">1 tháng 25 ngày</span>
                 </div>
               </div>
-              <div class="w-full h-2.5 bg-limestone overflow-hidden">
-                <div class="bar-fill h-full bg-petroGold" style="--bar-scale: 0.611;"></div>
+              <div class="w-full h-2.5 bg-[#CBE4FA] rounded-full overflow-hidden">
+                <div class="bar-fill h-full bg-petroGold rounded-full" style="--bar-scale: 0.611;"></div>
               </div>
             </div>
 
-            <div class="early-row-visual cursor-pointer transition-opacity" data-early-index="4">
-              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-                <span class="text-sm sm:text-base font-semibold text-petroNavy">Sản xuất xăng dầu (gồm NSRP)</span>
+            <div class="early-row-visual stagger-box bg-gradient-to-r from-[#F8FCFF] to-[#E3F1FE] border border-[#BBD9F8] rounded-xl p-4 sm:p-5 cursor-pointer hover:border-[#0066B3] hover:-translate-y-0.5 transition-all" data-early-index="4" style="--stagger-i: 4;">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2.5">
+                <span class="text-sm sm:text-base font-bold text-petroNavy">Sản xuất xăng dầu (gồm NSRP)</span>
                 <div class="flex items-baseline gap-3 font-mono text-xs sm:text-sm tabular-nums">
-                  <span class="text-muted">16,83 triệu tấn</span>
-                  <span aria-hidden="true" class="text-hairline">|</span>
-                  <span class="font-semibold text-petroNavy">1 tháng 12 ngày</span>
+                  <span class="font-bold text-petroNavy/75">16,83 triệu tấn</span>
+                  <span aria-hidden="true" class="text-[#BBD9F8]">|</span>
+                  <span class="font-extrabold text-petroNavy">1 tháng 12 ngày</span>
                 </div>
               </div>
-              <div class="w-full h-2.5 bg-limestone overflow-hidden">
-                <div class="bar-fill h-full bg-petroNavy" style="--bar-scale: 0.467;"></div>
+              <div class="w-full h-2.5 bg-[#CBE4FA] rounded-full overflow-hidden">
+                <div class="bar-fill h-full bg-petroNavy rounded-full" style="--bar-scale: 0.467;"></div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Highlighted Milestone Cutout Stage with Ocean Offshore Backdrop -->
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 mt-14 sm:mt-20 reveal-block">
-        <div class="relative rounded-2xl overflow-hidden pt-10 sm:pt-14 md:pt-16 shadow-[0_24px_60px_-20px_rgba(7,21,38,0.38)]">
-          <!-- Ocean & Offshore Rig Photographic Backdrop -->
+      <!-- Full-Bleed Closing Milestone Stage with Top Paper-to-Ocean Gradient -->
+      <div class="w-full mt-12 sm:mt-16 reveal-block">
+        <div class="relative w-full overflow-hidden pt-28 sm:pt-36 md:pt-44">
+          <!-- Ocean & Offshore Rig Full-Bleed Photographic Backdrop -->
           <img
             src="/assets/aistudio/Ho_t___ng_d_u_kh__tr_n_th_m_l_c___a_Vi_t_Nam_c438d4b2.jpg"
             alt="Hoạt động dầu khí trên thềm lục địa Việt Nam"
@@ -1481,10 +1776,16 @@
             loading="lazy"
             class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
           />
+          <!-- Smooth Top Fade Gradient Merging Paper Background into Sky & Ocean -->
+          <div
+            class="absolute inset-x-0 top-0 h-36 sm:h-48 pointer-events-none z-[1]"
+            style="background: linear-gradient(to bottom, #FAF9F6 0%, rgba(250, 249, 246, 0.82) 34%, rgba(250, 249, 246, 0.28) 70%, rgba(250, 249, 246, 0) 100%);"
+            aria-hidden="true"
+          ></div>
           <!-- Measured Marine Scrim for Depth & Foreground Legibility -->
           <div
             class="absolute inset-0 pointer-events-none"
-            style="background: linear-gradient(115deg, rgba(7, 21, 38, 0.16) 0%, rgba(10, 31, 56, 0.36) 52%, rgba(7, 21, 38, 0.62) 100%), linear-gradient(to top, rgba(7, 21, 38, 0.56) 0%, rgba(7, 21, 38, 0.08) 42%, transparent 100%);"
+            style="background: linear-gradient(115deg, rgba(7, 21, 38, 0.14) 0%, rgba(10, 31, 56, 0.34) 52%, rgba(7, 21, 38, 0.58) 100%), linear-gradient(to top, rgba(7, 21, 38, 0.54) 0%, rgba(7, 21, 38, 0.08) 42%, transparent 100%);"
             aria-hidden="true"
           ></div>
 
@@ -1835,10 +2136,10 @@
           tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
           if (isActive) {
             tab.classList.add('bg-petroNavy', 'text-white', 'font-semibold');
-            tab.classList.remove('text-muted', 'font-medium');
+            tab.classList.remove('text-petroNavy/75', 'text-muted', 'font-medium');
           } else {
             tab.classList.remove('bg-petroNavy', 'text-white', 'font-semibold');
-            tab.classList.add('text-muted', 'font-medium');
+            tab.classList.add('text-petroNavy/75', 'font-medium');
           }
         });
 
@@ -1911,10 +2212,10 @@
           tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
           if (isActive) {
             tab.classList.add('bg-petroNavy', 'text-white', 'font-semibold');
-            tab.classList.remove('text-muted', 'font-medium');
+            tab.classList.remove('text-petroNavy/75', 'text-muted', 'font-medium');
           } else {
             tab.classList.remove('bg-petroNavy', 'text-white', 'font-semibold');
-            tab.classList.add('text-muted', 'font-medium');
+            tab.classList.add('text-petroNavy/75', 'font-medium');
           }
         });
 
@@ -1937,6 +2238,12 @@
             metricEl.textContent = item.yoyText;
             unitEl.textContent = 'So với 2025';
             barEl.style.setProperty('--bar-scale', item.yoyScale.toFixed(3));
+          }
+
+          if (!prefersReducedMotion) {
+            card.classList.remove('box-pop-active');
+            void card.offsetWidth;
+            card.classList.add('box-pop-active');
           }
         });
       }
@@ -1970,17 +2277,25 @@
             b.setAttribute('aria-selected', active ? 'true' : 'false');
             if (active) {
               b.classList.add('bg-petroNavy', 'text-white', 'font-semibold');
-              b.classList.remove('text-muted', 'font-medium');
+              b.classList.remove('text-petroNavy/75', 'text-muted', 'font-medium');
             } else {
               b.classList.remove('bg-petroNavy', 'text-white', 'font-semibold');
-              b.classList.add('text-muted', 'font-medium');
+              b.classList.add('text-petroNavy/75', 'font-medium');
             }
           });
 
           if (offshoreBarsContainer && offshoreBarOrder[mode]) {
-            offshoreBarOrder[mode].forEach(function (key) {
+            offshoreBarOrder[mode].forEach(function (key, i) {
               var node = offshoreBarsContainer.querySelector('[data-offshore-item="' + key + '"]');
-              if (node) offshoreBarsContainer.appendChild(node);
+              if (node) {
+                node.style.setProperty('--stagger-i', String(i));
+                offshoreBarsContainer.appendChild(node);
+                if (!prefersReducedMotion) {
+                  node.classList.remove('box-pop-active');
+                  void node.offsetWidth;
+                  node.classList.add('box-pop-active');
+                }
+              }
             });
           }
         });
